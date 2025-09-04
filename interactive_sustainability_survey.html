@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainability Management Survey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.3);
+            margin-top: 20px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #27ae60;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .survey-content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+
+        .question label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .checkbox-group, .radio-group {
+            display: grid;
+            gap: 10px;
+        }
+
+        .checkbox-item, .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            background: white;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+        }
+
+        .checkbox-item:hover, .radio-item:hover {
+            background: #e8f4f8;
+        }
+
+        .checkbox-item input, .radio-item input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s ease;
+            background: white;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .rating-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .rating-item input {
+            transform: scale(1.3);
+            margin-bottom: 8px;
+        }
+
+        .rating-item label {
+            font-size: 0.9rem;
+            font-weight: normal;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2980b9, #1f5f99);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .results-section {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .results-section.active {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(135deg, #229954, #1e8449);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .section-counter {
+            background: rgba(52, 152, 219, 0.1);
+            color: #2c3e50;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .survey-content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .rating-scale {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sustainability Management Survey</h1>
+            <p>Help us understand current challenges and tools in sustainability management</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="survey-content">
+            <!-- Section 1: Background -->
+            <div class="section active" data-section="1">
+                <div class="section-counter">Section 1 of 6</div>
+                <h2>Background Information</h2>
+                
+                <div class="question">
+                    <label>What is your current role?</label>
+                    <div class="radio-group">
+                        <div class="radio-item"><input type="radio" name="role" value="sustainability_manager"> Sustainability Manager</div>
+                        <div class="radio-item"><input type="radio" name="role" value="cso"> Chief Sustainability Officer</div>
+                        <div class="radio-item"><input type="radio" name="role" value="environmental_manager"> Environmental Manager</div>
+                        <div class="radio-item"><input type="radio" name="role" value="esg_manager"> ESG Manager</div>
+                        <div class="radio-item"><input type="radio" name="role" value="cr_manager"> Corporate Responsibility Manager</div>
+                        <div class="radio-item"><input type="radio" name="role" value="sustainability_analyst"> Sustainability Analyst</div>
+                        <div class="radio-item"><input type="radio" name="role" value="other_role"> Other: <input type="text" name="role_other" style="width: 200px; margin-left: 10px;"></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>How long have you been working in sustainability/ESG?</label>
+                    <select name="experience">
+                        <option value="">Please select...</option>
+                        <option value="less_than_1">Less than 1 year</option>
+                        <option value="1_to_3">1-3 years</option>
+                        <option value="3_to_5">3-5 years</option>
+                        <option value="5_to_10">5-10 years</option>
+                        <option value="more_than_10">More than 10 years</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label>What is the size of your organization?</label>
+                    <select name="company_size">
+                        <option value="">Please select...</option>
+                        <option value="startup">Startup (1-50 employees)</option>
+                        <option value="small">Small (51-200 employees)</option>
+                        <option value="medium">Medium (201-1,000 employees)</option>
+                        <option value="large">Large (1,001-10,000 employees)</option>
+                        <option value="enterprise">Enterprise (10,000+ employees)</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label>What industry does your organization operate in?</label>
+                    <select name="industry">
+                        <option value="">Please select...</option>
+                        <option value="technology">Technology</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="financial_services">Financial Services</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="retail">Retail/Consumer Goods</option>
+                        <option value="energy_utilities">Energy & Utilities</option>
+                        <option value="real_estate">Real Estate</option>
+                        <option value="transportation">Transportation & Logistics</option>
+                        <option value="professional_services">Professional Services</option>
+                        <option value="other_industry">Other</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 2: Pain Points -->
+            <div class="section" data-section="2">
+                <div class="section-counter">Section 2 of 6</div>
+                <h2>Current Pain Points & Challenges</h2>
+                
+                <div class="question">
+                    <label>What are your biggest challenges in sustainability management? (Select all that apply)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox" name="challenges" value="data_collection"> Data collection and accuracy</div>
+                        <div class="checkbox-item"><input type="checkbox" name="challenges" value="standardized_metrics"> Lack of standardized metrics</div>
+                        <div class="checkbox-item"><input type="checkbox" name="challenges" value="budget_resources"> Limited budget/resources</div>
+                        <div class="checkbox-item"><input type="checkbox" name="challenges" value="leadership_buyin"> Getting buy-in from leadership</div>
+                        <div class="checkbox-item"><input type="checkbox" name="challenges" value="employee_engagement"> Engaging employees across the organization</div>
+                        <div class="checkbox-item"><input type="checkbox" name="challenges" value="regulatory_changes"> Keeping up with regulatory changes</div>
+                        <div class="checkbox-item"><input type="checkbox" name="challenges" value="reporting_frameworks"> Managing multiple reporting frameworks</div>
+                        <div class="checkbox-item"><input type="checkbox" name="challenges" value="measuring_roi"> Measuring ROI of sustainability initiatives</div>
+                        <div class="checkbox-item"><input type="checkbox" name="challenges" value="supply_chain"> Supply chain transparency</div>
+                        <div class="checkbox-item"><input type="checkbox" name="challenges" value="integration"> Integrating sustainability into business operations</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>How much time do you spend each month on data collection and manual reporting tasks?</label>
+                    <select name="time_spent">
+                        <option value="">Please select...</option>
+                        <option value="less_than_5">Less than 5 hours</option>
+                        <option value="5_to_15">5-15 hours</option>
+                        <option value="15_to_30">15-30 hours</option>
+                        <option value="30_to_50">30-50 hours</option>
+                        <option value="more_than_50">More than 50 hours</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label>Rate the difficulty of collecting environmental data (1 = Very Easy, 5 = Very Difficult)</label>
+                    <div class="rating-scale">
+                        <div class="rating-item">
+                            <input type="radio" name="data_difficulty" value="1">
+                            <label>1<br>Very Easy</label>
+                        </div>
+                        <div class="rating-item">
+                            <input type="radio" name="data_difficulty" value="2">
+                            <label>2<br>Easy</label>
+                        </div>
+                        <div class="rating-item">
+                            <input type="radio" name="data_difficulty" value="3">
+                            <label>3<br>Neutral</label>
+                        </div>
+                        <div class="rating-item">
+                            <input type="radio" name="data_difficulty" value="4">
+                            <label>4<br>Difficult</label>
+                        </div>
+                        <div class="rating-item">
+                            <input type="radio" name="data_difficulty" value="5">
+                            <label>5<br>Very Difficult</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Reporting -->
+            <div class="section" data-section="3">
+                <div class="section-counter">Section 3 of 6</div>
+                <h2>Reporting Requirements</h2>
+                
+                <div class="question">
+                    <label>Which sustainability reporting frameworks does your organization currently use? (Select all that apply)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox" name="frameworks" value="gri"> GRI (Global Reporting Initiative)</div>
+                        <div class="checkbox-item"><input type="checkbox" name="frameworks" value="sasb"> SASB (Sustainability Accounting Standards Board)</div>
+                        <div class="checkbox-item"><input type="checkbox" name="frameworks" value="cdp"> CDP (Carbon Disclosure Project)</div>
+                        <div class="checkbox-item"><input type="checkbox" name="frameworks" value="tcfd"> TCFD (Task Force on Climate-related Financial Disclosures)</div>
+                        <div class="checkbox-item"><input type="checkbox" name="frameworks" value="ungc"> UN Global Compact</div>
+                        <div class="checkbox-item"><input type="checkbox" name="frameworks" value="iso14001"> ISO 14001</div>
+                        <div class="checkbox-item"><input type="checkbox" name="frameworks" value="bcorp"> B Corp Assessment</div>
+                        <div class="checkbox-item"><input type="checkbox" name="frameworks" value="eu_taxonomy"> EU Taxonomy</div>
+                        <div class="checkbox-item"><input type="checkbox" name="frameworks" value="csrd"> CSRD (Corporate Sustainability Reporting Directive)</div>
+                        <div class="checkbox-item"><input type="checkbox" name="frameworks" value="custom"> Custom internal framework</div>
+                        <div class="checkbox-item"><input type="checkbox" name="frameworks" value="none"> None currently</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>How often do you need to produce sustainability reports?</label>
+                    <select name="reporting_frequency">
+                        <option value="">Please select...</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="quarterly">Quarterly</option>
+                        <option value="semi_annually">Semi-annually</option>
+                        <option value="annually">Annually</option>
+                        <option value="ad_hoc">Ad-hoc/as requested</option>
+                        <option value="multiple">Multiple frequencies for different stakeholders</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label>What sustainability metrics do you currently track? (Select all that apply)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox" name="metrics" value="carbon_emissions"> Carbon emissions (Scope 1, 2, 3)</div>
+                        <div class="checkbox-item"><input type="checkbox" name="metrics" value="energy_consumption"> Energy consumption</div>
+                        <div class="checkbox-item"><input type="checkbox" name="metrics" value="water_usage"> Water usage</div>
+                        <div class="checkbox-item"><input type="checkbox" name="metrics" value="waste_generation"> Waste generation and diversion</div>
+                        <div class="checkbox-item"><input type="checkbox" name="metrics" value="renewable_energy"> Renewable energy usage</div>
+                        <div class="checkbox-item"><input type="checkbox" name="metrics" value="diversity_inclusion"> Employee diversity & inclusion</div>
+                        <div class="checkbox-item"><input type="checkbox" name="metrics" value="health_safety"> Health & safety metrics</div>
+                        <div class="checkbox-item"><input type="checkbox" name="metrics" value="supply_chain_sustainability"> Supply chain sustainability</div>
+                        <div class="checkbox-item"><input type="checkbox" name="metrics" value="sustainable_products"> Sustainable product/service metrics</div>
+                        <div class="checkbox-item"><input type="checkbox" name="metrics" value="community_investment"> Community investment</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Tools -->
+            <div class="section" data-section="4">
+                <div class="section-counter">Section 4 of 6</div>
+                <h2>Current Tools & Technology</h2>
+                
+                <div class="question">
+                    <label>What tools do you currently use for sustainability data management and reporting? (Select all that apply)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="excel"> Microsoft Excel/Google Sheets</div>
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="workiva"> Workiva</div>
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="enablon"> Enablon</div>
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="cority"> Cority</div>
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="sphera"> Sphera</div>
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="salesforce"> Salesforce Net Zero Cloud</div>
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="microsoft_sustainability"> Microsoft Sustainability Manager</div>
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="sap"> SAP Sustainability solutions</div>
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="erp"> ERP system modules</div>
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="custom"> Custom-built internal systems</div>
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="bi_tools"> Business intelligence tools (Tableau, Power BI, etc.)</div>
+                        <div class="checkbox-item"><input type="checkbox" name="tools" value="manual"> No specific tools - manual processes</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>How satisfied are you with your current sustainability management tools?</label>
+                    <div class="rating-scale">
+                        <div class="rating-item">
+                            <input type="radio" name="tool_satisfaction" value="1">
+                            <label>1<br>Very Unsatisfied</label>
+                        </div>
+                        <div class="rating-item">
+                            <input type="radio" name="tool_satisfaction" value="2">
+                            <label>2<br>Unsatisfied</label>
+                        </div>
+                        <div class="rating-item">
+                            <input type="radio" name="tool_satisfaction" value="3">
+                            <label>3<br>Neutral</label>
+                        </div>
+                        <div class="rating-item">
+                            <input type="radio" name="tool_satisfaction" value="4">
+                            <label>4<br>Satisfied</label>
+                        </div>
+                        <div class="rating-item">
+                            <input type="radio" name="tool_satisfaction" value="5">
+                            <label>5<br>Very Satisfied</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>What features are missing from your current tools that would be most valuable? (Select top 3)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox" name="missing_features" value="dashboards"> Better data visualization/dashboards</div>
+                        <div class="checkbox-item"><input type="checkbox" name="missing_features" value="automation"> Automated data collection</div>
+                        <div class="checkbox-item"><input type="checkbox" name="missing_features" value="realtime"> Real-time monitoring capabilities</div>
+                        <div class="checkbox-item"><input type="checkbox" name="missing_features" value="analytics"> Advanced analytics and insights</div>
+                        <div class="checkbox-item"><input type="checkbox" name="missing_features" value="integration"> Better integration with existing systems</div>
+                        <div class="checkbox-item"><input type="checkbox" name="missing_features" value="mobile"> Mobile accessibility</div>
+                        <div class="checkbox-item"><input type="checkbox" name="missing_features" value="collaboration"> Improved collaboration features</div>
+                        <div class="checkbox-item"><input type="checkbox" name="missing_features" value="scenario_planning"> Scenario planning/modeling</div>
+                        <div class="checkbox-item"><input type="checkbox" name="missing_features" value="compliance"> Regulatory compliance tracking</div>
+                        <div class="checkbox-item"><input type="checkbox" name="missing_features" value="stakeholder"> Stakeholder engagement tools</div>
+                        <div class="checkbox-item"><input type="checkbox" name="missing_features" value="ai"> AI-powered recommendations</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Future Needs -->
+            <div class="section" data-section="5">
+                <div class="section-counter">Section 5 of 6</div>
+                <h2>Future Needs & Priorities</h2>
+                
+                <div class="question">
+                    <label>What are your organization's top sustainability priorities for the next 2 years? (Select top 3)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item"><input type="checkbox" name="priorities" value="net_zero"> Achieving net-zero emissions</div>
+                        <div class="checkbox-item"><input type="checkbox" name="priorities" value="data_automation"> Improving data accuracy and automation</div>
+                        <div class="checkbox-item"><input type="checkbox" name="priorities" value="supply_chain"> Enhancing supply chain sustainability</div>
+                        <div class="checkbox-item"><input type="checkbox" name="priorities" value="regulatory"> Meeting new regulatory requirements</div>
+                        <div class="checkbox-item"><input type="checkbox" name="priorities" value="reporting_quality"> Improving sustainability reporting quality</div>
+                        <div class="checkbox-item"><input type="checkbox" name="priorities" value="employee_engagement"> Engaging employees in sustainability initiatives</div>
+                        <div class="checkbox-item"><input type="checkbox" name="priorities" value="sustainable_products"> Developing sustainable products/services</div>
+                        <div class="checkbox-item"><input type="checkbox" name="priorities" value="cost_reduction"> Reducing operational costs through sustainability</div>
+                        <div class="checkbox-item"><input type="checkbox" name="priorities" value="esg_ratings"> Improving ESG ratings/scores</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>How likely is your organization to invest in new sustainability management technology in the next 12 months?</label>
+                    <select name="investment_likelihood">
+                        <option value="">Please select...</option>
+                        <option value="very_likely">Very likely</option>
+                        <option value="somewhat_likely">Somewhat likely</option>
+                        <option value="neutral">Neutral</option>
+                        <option value="somewhat_unlikely">Somewhat unlikely</option>
+                        <option value="very_unlikely">Very unlikely</option>
+                    </select>
+                </div>
+
+                <div class="question">
+                    <label>What budget range would your organization consider for sustainability management software annually?</label>
+                    <select name="budget_range">
+                        <option value="">Please select...</option>
+                        <option value="less_than_10k">Less than $10,000</option>
+                        <option value="10k_to_50k">$10,000 - $50,000</option>
+                        <option value="50k_to_100k">$50,000 - $100,000</option>
+                        <option value="100k_to_250k">$100,000 - $250,000</option>
+                        <option value="more_than_250k">More than $250,000</option>
+                        <option value="no_budget">No budget allocated currently</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Section 6: Additional Insights -->
+            <div class="section" data-section="6">
+                <div class="section-counter">Section 6 of 6</div>
+                <h2>Additional Insights</h2>
+                
+                <div class="question">
+                    <label>What advice would you give to other sustainability professionals just starting in their roles?</label>
+                    <textarea name="advice" placeholder="Share your insights and recommendations..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label>Are there any specific pain points or challenges we haven't covered that significantly impact your work?</label>
+                    <textarea name="additional_challenges" placeholder="Please describe any additional challenges..."></textarea>
+                </div>
+
+                <div class="question">
+                    <label>Would you be interested in receiving a summary of the survey results?</label>
+                    <div class="radio-group">
+                        <div class="radio-item"><input type="radio" name="results_interest" value="yes"> Yes, please contact me at: <input type="text" name="contact_email" style="width: 250px; margin-left: 10px;" placeholder="your.email@company.com"></div>
+                        <div class="radio-item"><input type="radio" name="results_interest" value="no"> No, thank you</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="navigation">
+                <button type="button" class="btn btn-secondary" id="prevBtn" onclick="changeSection(-1)" disabled>Previous</button>
+                <button type="button" class="btn btn-primary" id="nextBtn" onclick="changeSection(1)">Next</button>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <div class="success-icon">✅</div>
+            <h2>Thank You!</h2>
+            <p>Your responses have been recorded successfully.</p>
+            <p>You can download your responses and the aggregated results below:</p>
+            <button class="download-btn" onclick="downloadResponses()">Download My Responses (CSV)</button>
+            <button class="download-btn" onclick="downloadAllResults()">Download All Results (Excel)</button>
+            <p style="margin-top: 30px; color: #666;">
+                <strong>Share this survey:</strong><br>
+                <input type="text" id="shareLink" readonly style="width: 100%; margin-top: 10px;" value="">
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 6;
+        let surveyData = {};
+        let allResponses = JSON.parse(localStorage.getItem('surveyResponses') || '[]');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            document.getElementById('shareLink').value = window.location.href;
+        });
+
+        function updateProgress() {
+            const progress = ((currentSection - 1) / totalSections) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function changeSection(direction) {
+            if (direction === 1 && currentSection === totalSections) {
+                submitSurvey();
+                return;
+            }
+
+            // Hide current section
+            document.querySelector(`.section[data-section="${currentSection}"]`).classList.remove('active');
+            
+            // Update section number
+            currentSection += direction;
+            
+            // Show new section
+            document.querySelector(`.section[data-section="${currentSection}"]`).classList.add('active');
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentSection === 1;
+            document.getElementById('nextBtn').textContent = currentSection === totalSections ? 'Submit' : 'Next';
+            
+            // Update progress
+            updateProgress();
+            
+            // Scroll to top
+            document.querySelector('.container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function submitSurvey() {
+            // Collect all form data
+            const formData = new FormData();
+            const inputs = document.querySelectorAll('input, select, textarea');
+            
+            inputs.forEach(input => {
+                if (input.type === 'checkbox' || input.type === 'radio') {
+                    if (input.checked) {
+                        if (surveyData[input.name]) {
+                            if (Array.isArray(surveyData[input.name])) {
+                                surveyData[input.name].push(input.value);
+                            } else {
+                                surveyData[input.name] = [surveyData[input.name], input.value];
+                            }
+                        } else {
+                            surveyData[input.name] = input.type === 'checkbox' ? [input.value] : input.value;
+                        }
+                    }
+                } else if (input.value.trim() !== '') {
+                    surveyData[input.name] = input.value.trim();
+                }
+            });
+
+            // Add timestamp and unique ID
+            surveyData.timestamp = new Date().toISOString();
+            surveyData.responseId = 'RESP_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+
+            // Store response
+            allResponses.push(surveyData);
+            localStorage.setItem('surveyResponses', JSON.stringify(allResponses));
+
+            // Show results section
+            document.querySelector('.survey-content').style.display = 'none';
+            document.getElementById('resultsSection').classList.add('active');
+            updateProgress();
+        }
+
+        function downloadResponses() {
+            const csv = convertToCSV([surveyData]);
+            downloadFile(csv, 'my_sustainability_survey_response.csv', 'text/csv');
+        }
+
+        function downloadAllResults() {
+            if (allResponses.length === 0) {
+                alert('No responses available yet.');
+                return;
+            }
+            
+            // Create Excel-compatible CSV with better formatting
+            const excel = convertToExcel(allResponses);
+            downloadFile(excel, 'sustainability_survey_results.csv', 'text/csv');
+        }
+
+        function convertToCSV(data) {
+            if (data.length === 0) return '';
+            
+            const headers = Object.keys(data[0]);
+            const csvContent = [
+                headers.join(','),
+                ...data.map(row => 
+                    headers.map(header => {
+                        let value = row[header] || '';
+                        if (Array.isArray(value)) {
+                            value = value.join('; ');
+                        }
+                        // Escape quotes and wrap in quotes if contains comma
+                        value = String(value).replace(/"/g, '""');
+                        return value.includes(',') || value.includes('\n') ? `"${value}"` : value;
+                    }).join(',')
+                )
+            ].join('\n');
+            
+            return csvContent;
+        }
+
+        function convertToExcel(data) {
+            if (data.length === 0) return '';
+            
+            // Enhanced headers with descriptions
+            const headerMapping = {
+                'responseId': 'Response ID',
+                'timestamp': 'Submission Date',
+                'role': 'Current Role',
+                'role_other': 'Other Role (Specified)',
+                'experience': 'Years of Experience',
+                'company_size': 'Company Size',
+                'industry': 'Industry',
+                'challenges': 'Main Challenges',
+                'time_spent': 'Monthly Time on Reporting',
+                'data_difficulty': 'Data Collection Difficulty (1-5)',
+                'frameworks': 'Reporting Frameworks Used',
+                'reporting_frequency': 'Reporting Frequency',
+                'metrics': 'Metrics Tracked',
+                'tools': 'Current Tools',
+                'tool_satisfaction': 'Tool Satisfaction (1-5)',
+                'missing_features': 'Desired Missing Features',
+                'priorities': 'Top Priorities (Next 2 Years)',
+                'investment_likelihood': 'Investment Likelihood',
+                'budget_range': 'Budget Range',
+                'advice': 'Advice for New Professionals',
+                'additional_challenges': 'Additional Challenges',
+                'results_interest': 'Interested in Results',
+                'contact_email': 'Contact Email'
+            };
+
+            // Get all possible headers from all responses
+            const allHeaders = new Set();
+            data.forEach(response => {
+                Object.keys(response).forEach(key => allHeaders.add(key));
+            });
+
+            const orderedHeaders = Array.from(allHeaders).sort();
+            const displayHeaders = orderedHeaders.map(header => headerMapping[header] || header);
+
+            // Create CSV content with enhanced formatting
+            const csvContent = [
+                displayHeaders.join(','),
+                ...data.map(row => 
+                    orderedHeaders.map(header => {
+                        let value = row[header] || '';
+                        if (Array.isArray(value)) {
+                            value = value.join('; ');
+                        }
+                        // Clean and format the value
+                        value = String(value).replace(/"/g, '""');
+                        return value.includes(',') || value.includes('\n') || value.includes(';') ? `"${value}"` : value;
+                    }).join(',')
+                )
+            ].join('\n');
+            
+            return csvContent;
+        }
+
+        function downloadFile(content, filename, contentType) {
+            const blob = new Blob([content], { type: contentType });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Add some validation
+        function validateSection(sectionNum) {
+            const section = document.querySelector(`.section[data-section="${sectionNum}"]`);
+            const requiredInputs = section.querySelectorAll('input[required], select[required]');
+            
+            for (let input of requiredInputs) {
+                if (!input.value.trim()) {
+                    input.focus();
+                    alert('Please complete all required fields before proceeding.');
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Analytics function to get summary statistics
+        function getSummaryStats() {
+            if (allResponses.length === 0) return null;
+            
+            const stats = {
+                totalResponses: allResponses.length,
+                roles: {},
+                industries: {},
+                companySizes: {},
+                avgToolSatisfaction: 0,
+                topChallenges: {},
+                topTools: {},
+                submissionDates: allResponses.map(r => r.timestamp?.split('T')[0]).filter(Boolean)
+            };
+
+            allResponses.forEach(response => {
+                // Count roles
+                if (response.role) {
+                    stats.roles[response.role] = (stats.roles[response.role] || 0) + 1;
+                }
+                
+                // Count industries
+                if (response.industry) {
+                    stats.industries[response.industry] = (stats.industries[response.industry] || 0) + 1;
+                }
+                
+                // Count company sizes
+                if (response.company_size) {
+                    stats.companySizes[response.company_size] = (stats.companySizes[response.company_size] || 0) + 1;
+                }
+                
+                // Tool satisfaction
+                if (response.tool_satisfaction) {
+                    stats.avgToolSatisfaction += parseInt(response.tool_satisfaction);
+                }
+                
+                // Count challenges
+                if (response.challenges && Array.isArray(response.challenges)) {
+                    response.challenges.forEach(challenge => {
+                        stats.topChallenges[challenge] = (stats.topChallenges[challenge] || 0) + 1;
+                    });
+                }
+                
+                // Count tools
+                if (response.tools && Array.isArray(response.tools)) {
+                    response.tools.forEach(tool => {
+                        stats.topTools[tool] = (stats.topTools[tool] || 0) + 1;
+                    });
+                }
+            });
+
+            stats.avgToolSatisfaction = stats.avgToolSatisfaction / allResponses.length;
+            
+            return stats;
+        }
+
+        // Enhanced download with summary stats
+        function downloadSummaryReport() {
+            const stats = getSummaryStats();
+            if (!stats) {
+                alert('No data available for summary report.');
+                return;
+            }
+
+            let report = `Sustainability Survey Summary Report\n`;
+            report += `Generated: ${new Date().toISOString()}\n\n`;
+            report += `Total Responses: ${stats.totalResponses}\n\n`;
+            
+            report += `Roles Distribution:\n`;
+            Object.entries(stats.roles).forEach(([role, count]) => {
+                report += `${role}: ${count} (${(count/stats.totalResponses*100).toFixed(1)}%)\n`;
+            });
+            
+            report += `\nIndustries:\n`;
+            Object.entries(stats.industries).forEach(([industry, count]) => {
+                report += `${industry}: ${count} (${(count/stats.totalResponses*100).toFixed(1)}%)\n`;
+            });
+            
+            report += `\nTop Challenges:\n`;
+            Object.entries(stats.topChallenges)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 10)
+                .forEach(([challenge, count]) => {
+                    report += `${challenge}: ${count} responses\n`;
+                });
+            
+            report += `\nTop Tools:\n`;
+            Object.entries(stats.topTools)
+                .sort(([,a], [,b]) => b - a)
+                .slice(0, 10)
+                .forEach(([tool, count]) => {
+                    report += `${tool}: ${count} responses\n`;
+                });
+            
+            report += `\nAverage Tool Satisfaction: ${stats.avgToolSatisfaction.toFixed(2)}/5\n`;
+
+            downloadFile(report, 'sustainability_survey_summary.txt', 'text/plain');
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === 'Enter') {
+                if (currentSection < totalSections) {
+                    changeSection(1);
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSection > 1) {
+                    changeSection(-1);
+                }
+            }
+        });
+
+        // Auto-save progress
+        setInterval(() => {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            const tempData = {};
+            
+            inputs.forEach(input => {
+                if (input.type === 'checkbox' || input.type === 'radio') {
+                    if (input.checked) {
+                        if (tempData[input.name]) {
+                            if (Array.isArray(tempData[input.name])) {
+                                tempData[input.name].push(input.value);
+                            } else {
+                                tempData[input.name] = [tempData[input.name], input.value];
+                            }
+                        } else {
+                            tempData[input.name] = input.type === 'checkbox' ? [input.value] : input.value;
+                        }
+                    }
+                } else if (input.value.trim() !== '') {
+                    tempData[input.name] = input.value.trim();
+                }
+            });
+            
+            localStorage.setItem('surveyProgress', JSON.stringify(tempData));
+        }, 30000); // Auto-save every 30 seconds
+
+        // Load saved progress on page load
+        window.addEventListener('load', function() {
+            const savedProgress = localStorage.getItem('surveyProgress');
+            if (savedProgress) {
+                const data = JSON.parse(savedProgress);
+                
+                Object.entries(data).forEach(([name, value]) => {
+                    const inputs = document.querySelectorAll(`[name="${name}"]`);
+                    
+                    inputs.forEach(input => {
+                        if (input.type === 'checkbox' || input.type === 'radio') {
+                            if (Array.isArray(value)) {
+                                input.checked = value.includes(input.value);
+                            } else {
+                                input.checked = input.value === value;
+                            }
+                        } else {
+                            input.value = value;
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
